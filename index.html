@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElevenLabs Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <!-- BALANCE WIDGET -->
+  <div class="balance-widget">
+    <div class="balance-info">
+      <span class="balance-label">Limit</span>
+      <span id="statCharLimit" class="balance-value">—</span>
+    </div>
+    <div class="balance-info">
+      <span class="balance-label">Remaining</span>
+      <span id="statCharUsedWidget" class="balance-value">—</span>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">🎙️</span>
+      <span class="brand-name">EL Studio</span>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-tab="dashboard"><span class="icon">📊</span><span>Dashboard</span></button>
+      <button class="nav-item" data-tab="music"><span class="icon">🎵</span><span>Music</span></button>
+      <button class="nav-item" data-tab="tts"><span class="icon">💬</span><span>Speech</span></button>
+      <button class="nav-item" data-tab="sfx"><span class="icon">🔊</span><span>SFX</span></button>
+      <button class="nav-item" data-tab="voices"><span class="icon">🎤</span><span>Voices</span></button>
+      <button class="nav-item" data-tab="history"><span class="icon">🕘</span><span>History</span></button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://saweria.co/madaldho" target="_blank" rel="noopener" class="saweria-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ff4f6d"/>
+        </svg>
+        <span>Dukung via Saweria</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div id="tab-dashboard" class="tab active">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p class="sub" style="margin-bottom:0">Account overview & quick access to all tools.</p>
+      </div>
+      
+      <div class="card glass-panel">
+        <div class="card-title">API Connection</div>
+        <div class="row gap-12">
+          <input id="apiKeyInput" type="password" class="input flex1" placeholder="Paste your ElevenLabs API Key..." autocomplete="off" />
+          <button id="toggleApiVis" class="btn ghost icon-only" title="Toggle visibility">👁️</button>
+          <button id="saveKey" class="btn accent">Connect</button>
+        </div>
+        <p class="micro muted mt-2">Stored locally in your browser — never sent anywhere else.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Voices</div>
+          <div id="statVoices" class="stat-value">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Generated</div>
+          <div class="stat-value" id="historyCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Plan</div>
+          <div id="statTier" class="stat-value" style="font-size:20px; letter-spacing:0">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Credits Left</div>
+          <div id="statCharUsed" class="stat-value" style="font-size:22px; letter-spacing:-0.5px">—</div>
+        </div>
+      </div>
+
+      <div style="margin-top:32px">
+        <div class="card-title" style="margin-bottom:16px">Quick Start</div>
+        <div class="quickstart-grid">
+          <div class="qs-card" onclick="switchTab('tts')">
+            <div class="qs-icon">💬</div>
+            <div class="qs-title">Text to Speech</div>
+            <div class="qs-desc">Generate lifelike speech from text with expressive tags</div>
+          </div>
+          <div class="qs-card" onclick="switchTab('voices')">
+            <div class="qs-icon">🎤</div>
+            <div class="qs-title">Voice Library</div>
+            <div class="qs-desc">Browse & preview your voices, clone a new one</div>
+          </div>
+          <div class="qs-card" onclick="switchTab('sfx')">
+            <div class="qs-icon">🔊</div>
+            <div class="qs-title">Sound Effects</div>
+            <div class="qs-desc">Generate realistic SFX from a text prompt</div>
+          </div>
+          <div class="qs-card" onclick="switchTab('history')">
+            <div class="qs-icon">🕘</div>
+            <div class="qs-title">History</div>
+            <div class="qs-desc">Replay and download your previous generations</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ MUSIC EXPLORE ═══ -->
+    <div id="tab-music" class="tab">
+      <div class="page-header">
+        <h1>Music</h1>
+        <p class="sub" style="margin-bottom:0">Generate high-fidelity music with custom lyrics or instrumental.</p>
+      </div>
+
+      <div class="two-col">
+        <!-- LEFT: Input & Settings -->
+        <div class="left-col">
+          <div class="card glass-panel">
+            <div class="card-title">Prompt</div>
+            <textarea id="musicPrompt" class="input textarea" rows="4" placeholder="Describe the music you want to generate... e.g. 'A high-energy synthwave track with a driving bassline'"></textarea>
+            
+            <div class="row space-between mt-4">
+              <div class="segmented-control">
+                <button class="seg-btn active" data-val="instrumental">Instrumental</button>
+                <button class="seg-btn" data-val="auto">Auto Lyrics</button>
+                <button class="seg-btn" data-val="custom">Custom Lyrics</button>
+              </div>
+            </div>
+
+            <div id="customLyricsContainer" class="mt-4 hidden">
+              <textarea id="musicLyrics" class="input textarea" rows="6" placeholder="Enter your custom lyrics here..."></textarea>
+            </div>
+          </div>
+
+          <div class="card glass-panel">
+            <div class="card-title">Settings</div>
+            
+            <div class="label-field" style="margin-bottom:16px">
+              <span>Duration</span>
+              <div class="segmented-control full-width">
+                <button class="seg-btn duration-btn active" data-val="30">0:30</button>
+                <button class="seg-btn duration-btn" data-val="60">1:00</button>
+                <button class="seg-btn duration-btn" data-val="120">2:00</button>
+                <button class="seg-btn duration-btn" data-val="180">3:00</button>
+              </div>
+              <div class="label-field" style="margin-top:12px">
+                <span>Custom Duration (s)</span>
+                <input type="number" id="musicDurationInput" class="input" min="3" max="600" step="1" value="30" />
+                <div class="micro muted">Range 3–600 seconds</div>
+              </div>
+            </div>
+
+            <div class="label-field">
+              <span>Cost Estimate</span>
+              <div class="row gap-8 mt-2">
+                <span class="v3-tag" style="font-size:12px; padding:4px 10px">💎 <span id="musicCost">450</span> credits</span>
+              </div>
+            </div>
+          </div>
+
+          <button id="generateMusicBtn" class="btn accent full-width" style="margin-top:0; padding: 16px;">
+            <span style="font-size:18px; margin-right:8px">🎵</span> Generate Music
+          </button>
+        </div>
+
+        <!-- RIGHT: Output & Explore -->
+        <div class="right-col">
+          <div class="card glass-panel" id="musicOutputContainer">
+            <div class="card-title">Output</div>
+            <div id="musicPlaceholder" class="placeholder-box">
+              <span style="font-size:32px; opacity:0.3;">🎧</span>
+              <span class="muted micro">Generated music will appear here</span>
+            </div>
+            <div id="musicZone" class="hidden output-zone">
+              <div class="music-artwork-container">
+                <div class="music-artwork">🎵</div>
+                <div class="music-info">
+                  <div class="music-title" id="musicOutTitle">Generated Track</div>
+                  <div class="music-desc" id="musicOutDesc">Instrumental • 0:30</div>
+                </div>
+              </div>
+              <audio id="musicPlayer" controls class="full-width-audio"></audio>
+              <div class="output-meta-row mt-2">
+                <span id="musicMeta" class="micro muted"></span>
+                <a id="musicDownloadLink" class="btn ghost small" download="music.mp3">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px; vertical-align:middle"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Save
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card glass-panel">
+            <div class="card-title">Explore Styles</div>
+            <div class="explore-grid" id="musicCategories" style="margin-bottom:0; padding-bottom:8px">
+              <!-- Categories injected via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TEXT TO SPEECH (FULL) ═══ -->
+    <div id="tab-tts" class="tab">
+      <div class="page-header">
+        <h1>Text to Speech</h1>
+        <p class="sub" style="margin-bottom:0">Convert text into lifelike speech with expressive audio tags.</p>
+      </div>
+      
+      <div class="two-col">
+        <!-- LEFT: Text Input -->
+        <div class="left-col">
+          <div class="card glass-panel">
+            <div class="card-title">Script</div>
+            <textarea id="ttsText" class="input textarea" rows="8" placeholder="Type or paste your text here... Use [energetic], [calm], [whisper] tags for expression."></textarea>
+            
+            <!-- Expression Tags -->
+            <div style="margin-top:14px">
+              <div class="tag-palette-label">Expression Tags — click to insert at cursor</div>
+              <div class="tag-palette">
+                <button class="tag-btn emotion" data-tag="[energetic]">energetic</button>
+                <button class="tag-btn emotion" data-tag="[excited]">excited</button>
+                <button class="tag-btn emotion" data-tag="[happy]">happy</button>
+                <button class="tag-btn emotion" data-tag="[sad]">sad</button>
+                <button class="tag-btn emotion" data-tag="[angry]">angry</button>
+                <button class="tag-btn emotion" data-tag="[fearful]">fearful</button>
+                <button class="tag-btn emotion" data-tag="[surprised]">surprised</button>
+                <button class="tag-btn emotion" data-tag="[disgust]">disgust</button>
+                <button class="tag-btn voice-style" data-tag="[whisper]">whisper</button>
+                <button class="tag-btn voice-style" data-tag="[narrator]">narrator</button>
+                <button class="tag-btn voice-style" data-tag="[announcer voice]">announcer</button>
+                <button class="tag-btn voice-style" data-tag="[deep voice]">deep voice</button>
+                <button class="tag-btn voice-style" data-tag="[chuckles]">chuckles</button>
+                <button class="tag-btn voice-style" data-tag="[sighs]">sighs</button>
+                <button class="tag-btn voice-style" data-tag="[laughs]">laughs</button>
+              </div>
+            </div>
+
+            <div class="row space-between mt-4">
+              <span id="charCount" class="micro muted">0 / 5000</span>
+              <button id="enhanceNowBtn" class="btn ghost small">✨ Auto Enhance</button>
+            </div>
+          </div>
+
+          <button id="synthesizeBtn" class="btn accent full-width" style="margin-top:0; padding: 16px;">Generate Speech</button>
+        </div>
+
+        <!-- RIGHT: Settings + Output -->
+        <div class="right-col">
+          <div class="card glass-panel">
+            <div class="card-title">Settings</div>
+            
+            <div class="label-field" style="margin-bottom:16px">
+              <span>Voice</span>
+              <select id="ttsVoiceSelect" class="input"><option>Loading voices...</option></select>
+            </div>
+
+            <div class="label-field" style="margin-bottom:16px">
+              <span>Model</span>
+              <select id="ttsModel" class="input">
+                <option value="eleven_v3">⚡ Eleven v3 — Latest</option>
+                <option value="eleven_multilingual_v2">🌍 Multilingual v2</option>
+                <option value="eleven_turbo_v2_5">🚀 Turbo v2.5 — Fast</option>
+                <option value="eleven_turbo_v2">⚡ Turbo v2</option>
+                <option value="eleven_monolingual_v1">EN Monolingual v1</option>
+              </select>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="label-field" style="margin-bottom:16px">
+              <span>Stability — <b id="stabilityVal">0.50</b></span>
+              <input type="range" id="stability" min="0" max="1" step="0.01" value="0.50" class="range" />
+              <div class="row space-between"><span class="micro muted">Creative</span><span class="micro muted">Stable</span></div>
+            </div>
+
+            <div class="label-field" style="margin-bottom:16px">
+              <span>Similarity — <b id="similarityVal">0.75</b></span>
+              <input type="range" id="similarity" min="0" max="1" step="0.01" value="0.75" class="range" />
+            </div>
+
+            <label class="row gap-8 micro" style="cursor:pointer; margin-top:4px">
+              <input type="checkbox" id="speakerBoost" checked />
+              <span style="color: var(--text-secondary)">Speaker Boost</span>
+            </label>
+          </div>
+
+          <div class="card glass-panel" id="audioContainer">
+            <div class="card-title">Output</div>
+            <div id="audioPlaceholder" class="placeholder-box">
+              <span style="font-size:32px; opacity:0.3;">🎧</span>
+              <span class="muted micro">Audio will appear here</span>
+            </div>
+            <div id="audioZone" class="hidden output-zone">
+              <audio id="audioPlayer" controls class="full-width-audio"></audio>
+              <div class="output-meta-row">
+                <span id="audioMeta" class="micro muted"></span>
+                <a id="downloadLink" class="btn ghost small" download="audio.mp3">⬇ Save</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SOUND EFFECTS (RESTORED) ═══ -->
+    <div id="tab-sfx" class="tab">
+      <div class="page-header">
+        <h1>Sound Effects</h1>
+        <p class="sub" style="margin-bottom:0">Generate realistic sound effects from a text description.</p>
+      </div>
+      
+      <div class="card glass-panel">
+        <div class="card-title">Prompt</div>
+        <textarea id="sfxPrompt" class="input" rows="3" placeholder="e.g. 'footsteps on gravel', 'laser blast', 'rain on window'"></textarea>
+      </div>
+
+      <div class="card glass-panel">
+        <div class="grid2">
+           <label class="label-field">
+            <span>Duration (s)</span>
+            <input type="number" id="sfxDuration" class="input" value="3" min="0.5" max="22" step="0.5">
+          </label>
+          <label class="label-field">
+            <span>Prompt Influence <b id="sfxInfluenceVal">0.3</b></span>
+             <input type="range" id="sfxInfluence" min="0" max="1" step="0.1" value="0.3" class="range" />
+          </label>
+        </div>
+      </div>
+
+      <button id="generateSfxBtn" class="btn accent">🔊 Generate SFX</button>
+      
+      <div id="sfxResult" class="card glass-panel mt-4 hidden">
+        <audio id="sfxPlayer" controls class="full-width-audio"></audio>
+      </div>
+    </div>
+
+    <!-- ═══ VOICE LIBRARY (FULL & CLONING) ═══ -->
+    <div id="tab-voices" class="tab">
+      <div class="page-header">
+        <h1>Voices</h1>
+        <p class="sub" style="margin-bottom:0">Browse your voice library or clone a new voice.</p>
+      </div>
+      
+      <!-- CLONING SECTION -->
+      <div class="card glass-panel highlight-border">
+        <div class="card-title">🧬 Instant Voice Clone</div>
+        <div class="grid2">
+          <input id="cloneName" class="input" placeholder="Voice Name (e.g. My AI Voice)" />
+          <input id="cloneDescription" class="input" placeholder="Description (Optional)" />
+        </div>
+        <div class="row gap-12 mt-3">
+          <input id="cloneFiles" type="file" class="input flex1" accept="audio/*" multiple />
+          <button id="cloneVoiceBtn" class="btn accent">Clone Voice</button>
+        </div>
+        <p class="micro muted mt-2">Upload clean audio samples (min 1 min recommended) for best results.</p>
+      </div>
+
+      <!-- FILTER & LIST -->
+      <div class="filter-bar mt-6">
+        <input id="voiceSearch" class="input flex1" placeholder="Search voices..." />
+        <select id="voiceCategoryFilter" class="input w-small">
+          <option value="">All Categories</option>
+          <option value="premade">Premade</option>
+          <option value="cloned">Cloned</option>
+          <option value="generated">Generated</option>
+        </select>
+        <button id="refreshVoicesBtn" class="btn ghost icon-only">↻</button>
+      </div>
+      
+      <div id="voiceGrid" class="voice-grid">
+        <!-- Voices injected via JS -->
+      </div>
+    </div>
+
+    <!-- ═══ HISTORY ═══ -->
+    <div id="tab-history" class="tab">
+      <div class="page-header">
+        <h1>History</h1>
+        <p class="sub" style="margin-bottom:0">All generations from this session.</p>
+      </div>
+      <div id="historyList" class="history-list">
+        <div class="empty-state">
+           <span style="font-size:40px; opacity:0.3">📜</span>
+           <span>No history yet.</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
